@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "9928c47b-41b7-4e74-ba24-4c042f2cd485",
+		"name": "Cafe & WiFi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50730626",
+		"_collection_link": "https://mosess-ogunade-5597596.postman.co/workspace/99188038-91d2-4e00-8c2d-1a218389fa2d/collection/50730626-9928c47b-41b7-4e74-ba24-4c042f2cd485?action=share&source=collection_link&creator=50730626"
+	},
+	"item": [
+		{
+			"name": "Search Cafes By Location",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/search?loc=Peckham",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"search"
+					],
+					"query": [
+						{
+							"key": "loc",
+							"value": "Peckham"
+						}
+					]
+				},
+				"description": "Search for list of all cafes in a city"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Random Cafe",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/random",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"random"
+					]
+				},
+				"description": "Get a random Cafe"
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Cafes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/all",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"all"
+					]
+				},
+				"description": "Get list of all cafes"
+			},
+			"response": []
+		},
+		{
+			"name": "Add New Cafe",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Mama Moria",
+							"type": "text"
+						},
+						{
+							"key": "map_url",
+							"value": "https://www.google.com/maps/place/Iya+Moria/@6.5117237,3.390105,17z/data=!3m1!4b1!4m6!3m5!1s0x103b8cef108a333b:0xa2f9e9a6efad0380!8m2!3d6.5117184!4d3.3926799!16s%2Fg%2F124t4s79j?entry=ttu&g_ep=EgoyMDI1MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+							"type": "text"
+						},
+						{
+							"key": "img_url",
+							"value": "https://lh3.googleusercontent.com/gps-cs-s/AG0ilSyqpmnts4CdS72N6oRxlaRUhwX_spKCn00RYnE5VI6VjD1r86hi8jZAzcgB11_xZKt6GGNMvz0p2duGdPNiDvePAWdgj89MWbTZss8waLqbUmWsxxTlrMMOnKGgRzqAhoecjWs=s1360-w1360-h1020-rw",
+							"type": "text"
+						},
+						{
+							"key": "location",
+							"value": "UNILAG",
+							"type": "text"
+						},
+						{
+							"key": "seats",
+							"value": "10-20",
+							"type": "text"
+						},
+						{
+							"key": "has_toilet",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "has_wifi",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "has_sockets",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "can_take_calls",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "coffee_price",
+							"value": "£2.40",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{localhost}}/add",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"add"
+					]
+				},
+				"description": "Add a new cafe"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Price of Particular Cafe",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/update-price/225?new_price=$5",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"update-price",
+						"225"
+					],
+					"query": [
+						{
+							"key": "new_price",
+							"value": "$5"
+						}
+					]
+				},
+				"description": "Updates the price. You'll need the id of the specific cafe."
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Cafe By Id",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{localhost}}/report-closed/121?api-key=TopSecretAPIKey",
+					"host": [
+						"{{localhost}}"
+					],
+					"path": [
+						"report-closed",
+						"121"
+					],
+					"query": [
+						{
+							"key": "api-key",
+							"value": "TopSecretAPIKey"
+						}
+					]
+				},
+				"description": "Delete Cafe from Database\n\nYou'll need the ID and authentication"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "localhost",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
